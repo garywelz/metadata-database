@@ -54,31 +54,32 @@
             <div class="bg-white rounded-lg p-6 mb-6">
                 <h3 class="text-xl font-semibold text-gray-900 mb-4">Overview</h3>
                 <p class="text-gray-700 mb-4">
-                    The Research Paper Metadata Database is the structured metadata repository for scientific research
-                    papers across the CopernicusAI suite, updated daily. It provides the foundation for using AI tools
-                    to visualize and analyze the structure of scientific research, enabling systematic exploration of
-                    research patterns, citation networks, and interdisciplinary connections.
+                    The Research Paper Metadata Database is the structured metadata repository (not a file archive)
+                    for research papers across the CopernicusAI suite, updated daily. It is the data layer that the
+                    suite's engines and audio briefings draw on, and the foundation for visualizing and analyzing the
+                    structure of scientific research. Citation networks between papers are planned, not built.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6 mb-6">
                 <div class="bg-white rounded-lg p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">🔬 Research Contributions</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">✅ What Runs Today</h3>
                     <ul class="text-sm text-gray-700 space-y-2">
-                        <li>• <strong>Structured Metadata Repository:</strong> Centralized database of research paper metadata</li>
-                        <li>• <strong>AI-Powered Preprocessing:</strong> LLM-based entity extraction and annotation</li>
-                        <li>• <strong>Citation Network Analysis:</strong> Cross-reference linking and relationship mapping</li>
-                        <li>• <strong>Integration Framework:</strong> Designed for CopernicusAI Knowledge Engine integration</li>
+                        <li>• <strong>Paper Records:</strong> Standard identifiers (DOI, arXiv ID), publication information and abstracts, stored as structured JSON</li>
+                        <li>• <strong>Categorization:</strong> Papers are grouped by discipline and by the engine they serve</li>
+                        <li>• <strong>Embeddings for Semantic Search:</strong> Papers are embedded with OpenAI text-embedding-3-small; the CopernicusAI Space shows how many are embedded</li>
+                        <li>• <strong>Access:</strong> Browsing and search through the working prototype above and through the CopernicusAI public read API (endpoints listed on the CopernicusAI Space)</li>
                     </ul>
                 </div>
                 
                 <div class="bg-white rounded-lg p-6">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">⚙️ Technical Achievements</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">🧭 Planned, Not Built</h3>
+                    <p class="text-sm text-gray-600 mb-2">These appear in the design but are not claimed as running:</p>
                     <ul class="text-sm text-gray-700 space-y-2">
-                        <li>• <strong>JSON-Based Storage:</strong> Structured metadata format for programmatic access</li>
-                        <li>• <strong>Entity Extraction:</strong> Automated extraction of genes, proteins, compounds, equations</li>
-                        <li>• <strong>Quality Assessment:</strong> Automated quality scoring and relevance metrics</li>
-                        <li>• <strong>API Architecture:</strong> RESTful API design for external access</li>
+                        <li>• Citation networks and cross-references between papers</li>
+                        <li>• Paradigm-shift indicators and quality scores stored per paper</li>
+                        <li>• Entity extraction (genes, proteins, chemical compounds, equations) across the full corpus</li>
+                        <li>• Links between papers and the Science Video Database</li>
                     </ul>
                 </div>
             </div>
@@ -90,18 +91,16 @@
                 </p>
                 <div class="grid md:grid-cols-2 gap-4 text-sm mb-3">
                     <ul class="text-gray-700 space-y-1">
-                        <li>• Foundation for knowledge graph construction</li>
-                        <li>• Integration with AI podcast generation</li>
-                        <li>• Support for GLMP source references</li>
+                        <li>• Source papers for CopernicusAI audio briefings, which are generated only after at least three source papers are confirmed</li>
+                        <li>• Source references for the GLMP and ATAP engines</li>
                     </ul>
                     <ul class="text-gray-700 space-y-1">
-                        <li>• Science Video Database integration</li>
-                        <li>• Programming Framework support</li>
+                        <li>• The paper corpus behind the Research Tools Dashboard, a prototype first deployed in December 2025</li>
+                        <li>• Supporting data for the Programming Framework's process collections</li>
                     </ul>
                 </div>
                 <p class="text-gray-600 text-sm italic">
-                    This is the data layer for AI-assisted research metadata management — structured data that
-                    enables systematic analysis and visualization of scientific research patterns.
+                    Knowledge-graph construction and links to the Science Video Database are goals of this layer, not yet built.
                 </p>
             </div>
         </div>
@@ -133,36 +132,42 @@
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">Metadata Structure</h3>
                     <ul class="text-sm text-gray-600 space-y-1">
                         <li>• DOI, arXiv ID, publication info</li>
-                        <li>• Abstracts & key findings</li>
-                        <li>• Extracted entities</li>
-                        <li>• Citation networks</li>
-                        <li>• Paradigm shift indicators</li>
-                        <li>• Quality scores</li>
+                        <li>• Abstracts</li>
+                        <li>• Discipline and engine categories</li>
+                        <li>• Embeddings for semantic search</li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-3">AI-Powered Preprocessing</h3>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Technology Stack</h3>
                     <ul class="text-sm text-gray-600 space-y-1">
-                        <li>• LLM-based entity extraction</li>
-                        <li>• Automatic categorization</li>
-                        <li>• Keyword extraction</li>
-                        <li>• Citation tracking</li>
-                        <li>• Quality assessment</li>
+                        <li>• Firestore (NoSQL) for JSON records</li>
+                        <li>• Google Cloud Storage for associated assets</li>
+                        <li>• OpenAI text-embedding-3-small for embeddings</li>
+                        <li>• CopernicusAI public read API on Google Cloud Run</li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Integration Features</h3>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Access</h3>
                     <ul class="text-sm text-gray-600 space-y-1">
-                        <li>• DOI/arXiv ID resolution</li>
-                        <li>• Cross-reference linking</li>
-                        <li>• Podcast-to-paper tracking</li>
-                        <li>• Search & query capabilities</li>
-                        <li>• API access</li>
+                        <li>• Working prototype papers table</li>
+                        <li>• Search through the CopernicusAI public read API</li>
                     </ul>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Current Limitations -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-yellow-50 rounded-xl shadow-lg p-8 border-l-4 border-yellow-400">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">⚠️ Current Limitations</h2>
+            <ul class="text-gray-700 space-y-2">
+                <li>• <strong>Thin source coverage:</strong> The scouts that run are PubMed and bioRxiv/medRxiv. arXiv acquisition is currently failing (the arXiv API is rate-limiting requests) and a replacement through arXiv's OAI-PMH interface is planned. NASA ADS has contributed no papers. The corpus is therefore weighted toward biology.</li>
+                <li>• <strong>Language:</strong> English-language papers only.</li>
+                <li>• <strong>Update cycle:</strong> Records arrive on scheduled scout and ingest cycles, not in real time.</li>
+            </ul>
         </div>
     </section>
 
@@ -174,7 +179,7 @@
             <div class="bg-white rounded-lg shadow-md p-6 card-hover">
                 <h3 class="text-xl font-semibold text-gray-900 mb-3">🔬 CopernicusAI</h3>
                 <p class="text-gray-600 mb-4">
-                    Main knowledge engine integrating metadata with AI podcasts and research synthesis.
+                    Main knowledge engine integrating metadata with AI audio briefings.
                 </p>
                 <a href="https://huggingface.co/spaces/garywelz/copernicusai" 
                    class="text-blue-600 hover:text-blue-700 font-semibold"
@@ -198,7 +203,7 @@
             <div class="bg-white rounded-lg shadow-md p-6 card-hover">
                 <h3 class="text-xl font-semibold text-gray-900 mb-3">🛠️ Programming Framework</h3>
                 <p class="text-gray-600 mb-4">
-                    Universal process analysis tool that can utilize metadata for research analysis.
+                    Process analysis method that can draw on the metadata.
                 </p>
                 <a href="https://huggingface.co/spaces/garywelz/programming_framework" 
                    class="text-blue-600 hover:text-blue-700 font-semibold"
@@ -210,7 +215,7 @@
             <div class="bg-white rounded-lg shadow-md p-6 card-hover">
                 <h3 class="text-xl font-semibold text-gray-900 mb-3">🎬 Science Video Database</h3>
                 <p class="text-gray-600 mb-4">
-                    Video content management with potential metadata linking.
+                    Video catalog; linking to papers is planned.
                 </p>
                 <a href="https://huggingface.co/spaces/garywelz/sciencevideodb" 
                    class="text-blue-600 hover:text-blue-700 font-semibold"
@@ -233,10 +238,10 @@
             </div>
             <div class="bg-blue-50 rounded-lg p-4">
                 <p class="text-gray-700 mb-2">
-                    This project serves as infrastructure for AI-assisted research analysis, enabling systematic visualization and exploration of scientific research patterns through structured metadata management.
+                    This project is the shared paper-metadata layer of the CopernicusAI Knowledge Engine.
                 </p>
                 <p class="text-gray-700 font-semibold">
-                    The Research Paper Metadata Database is designed as infrastructure for AI-assisted science, providing the foundational data layer for knowledge graph construction and semantic search capabilities within the CopernicusAI Knowledge Engine.
+                    Semantic search runs today; knowledge-graph construction and citation networks are goals, not yet built.
                 </p>
             </div>
         </div>
